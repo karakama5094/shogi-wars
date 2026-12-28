@@ -3,6 +3,7 @@ window.drawShogiEvaluation=(entries,totalMoves,onSelect=()=>{},selected=null)=>{
   const $=id=>document.getElementById(id),E=ShogiEvaluation;
   const values=entries.filter(e=>Number.isFinite(e.value)).sort((a,b)=>a.ply-b.ply);
   const latest=selected?(Number.isFinite(selected.value)?selected:null):values.at(-1);
+  const summary=$('live-eval');if(summary)summary.textContent=latest?`形勢：${latest.value>0?'+':''}${latest.value} ${E.describe(latest.value)}（${latest.ply}手目）`:'形勢：未評価';
   $('advantage-number').textContent=latest?(latest.value>0?'+':'')+latest.value:'未評価';
   $('advantage-description').textContent=latest?`${latest.ply}手目後：${E.describe(latest.value)}${latest.info?.score?.type==='mate'?'（詰み評価）':''}`:'CPUが思考すると表示されます。';
   const shares=E.distribution(latest?.value);

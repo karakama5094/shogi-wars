@@ -7,6 +7,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="./src/styles.css">
+  <link rel="stylesheet" href="./src/ui-theme.css">
 </head>
 <body class="flex flex-col items-center justify-start pb-10">
 
@@ -260,22 +261,21 @@
   <!-- Modals -->
 
   <!-- 1. Promotion Choice Modal -->
-  <div id="promo-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="w-full max-w-sm rounded-2xl bg-slate-900 border-2 border-amber-500/60 p-6 shadow-2xl flex flex-col items-center gold-box-glow">
-      <div class="w-12 h-12 rounded-full bg-amber-500/20 border border-amber-500 flex items-center justify-center text-amber-400 text-2xl mb-3">
-        ⬆️
-      </div>
-      <h3 class="text-lg font-black text-amber-300 mb-1">駒の成り判定</h3>
-      <p class="text-xs text-slate-400 mb-6 text-center">敵陣に到達しました。成りますか？</p>
-
-      <div class="grid grid-cols-2 gap-4 w-full">
-        <button id="btn-promote-yes" class="py-3 px-4 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-extrabold text-base shadow-lg shadow-red-600/30 flex flex-col items-center justify-center gap-1 transition cursor-pointer border-0">
-          <span id="promo-piece-name" class="text-2xl font-serif font-black text-white">成</span>
-          <span>成る (Promote)</span>
+  <div id="promo-modal" class="fixed inset-0 hidden items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="promotion-title" aria-describedby="promotion-note">
+    <div class="promotion-dialog">
+      <p class="promotion-eyebrow">PROMOTION</p>
+      <h3 id="promotion-title">成りますか？</h3>
+      <p id="promotion-note" class="promotion-note">成る・不成のどちらかを選んでください。</p>
+      <div class="promotion-options">
+        <button id="btn-promote-yes" class="promotion-option is-primary" type="button">
+          <span id="promo-piece-name" class="promotion-preview" aria-hidden="true"></span>
+          <span class="promotion-action">成る</span>
+          <span class="promotion-caption">成駒で指す</span>
         </button>
-        <button id="btn-promote-no" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-extrabold text-base border border-slate-700 flex flex-col items-center justify-center gap-1 transition cursor-pointer">
-          <span id="unpromo-piece-name" class="text-2xl font-serif font-black text-slate-300">原</span>
-          <span>不成 (Stay)</span>
+        <button id="btn-promote-no" class="promotion-option" type="button">
+          <span id="unpromo-piece-name" class="promotion-preview" aria-hidden="true"></span>
+          <span class="promotion-action">不成</span>
+          <span class="promotion-caption">元の駒で指す</span>
         </button>
       </div>
     </div>
@@ -399,7 +399,7 @@
 
   <!-- JavaScript Game Engine -->
   <script src="./src/domain/rules.js"></script>
-  <script src="./src/game.js"></script>
+  <script src="./src/game.js?v=refined-pieces-1"></script>
 </body>
 </html>
 
