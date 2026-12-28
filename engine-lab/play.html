@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>AI対局・棋神降臨・棋神解析 | shogi-wars</title>
-  <link rel="stylesheet" href="./strong-play.css?v=7d6378e227ce">
+  <link rel="stylesheet" href="./strong-play.css?v=352163d8c6cb">
 </head>
 <body class="flex flex-col items-center justify-start pb-10">
 
@@ -56,38 +56,18 @@
   </header>
 
   <section class="strong-panel" aria-label="AI対局の状態">
-  <a href="../">通常対局へ戻る</a>
-  <h2>AI対局・棋神</h2>
+  <div class="mode-heading"><h2>AI対局・棋神</h2><a href="../">通常対局へ</a></div>
   <div class="level-scale" aria-label="CPUの思考時間">
     <span>名人 <b>10秒</b></span><span>プロ <b>5秒</b></span><span>アマ <b>1秒</b></span>
   </div>
-  <p>「新対局」でCPUを選択できます。いずれも弱化なしで、指定時間内の推奨手を指します。名称は思考時間の区分で、実在の段級位を表すものではありません。</p>
   <p id="strong-status" role="status" aria-live="polite">CPUを準備しています…</p>
-  <div><button id="strong-pause" type="button">一時停止</button><button id="strong-resume" type="button" disabled>再開・再接続</button></div>
-  <p>画面を離れると対局と時計を一時停止します。棋神降臨はあなたの手番を最大10秒考えて1手代指しします。利用回数に制限はありません。</p>
-  <p><a href="./vendor/COPYING.txt">GPLv3ライセンス</a> · <a href="./vendor/NOTICE.txt">エンジン出典・対応ソース</a></p>
-</section>
-<section class="strong-panel evaluation-panel" aria-label="形勢分布">
-  <h2>形勢分布 <span id="advantage-number">未評価</span></h2>
-  <p id="advantage-description">CPUが思考すると表示されます。</p>
-  <div class="advantage-axis"><span>後手 −100</span><span>互角 0</span><span>先手 ＋100</span></div>
-  <div class="advantage-bar" role="img" aria-label="未評価" id="advantage-bar">
-    <div id="advantage-gote"></div><div id="advantage-sente"></div><i></i>
-  </div>
-  <div class="advantage-axis"><span id="gote-share">後手 —</span><span id="sente-share">先手 —</span></div>
-  <p class="explain">先手が有利なら＋、後手が有利なら−。表示はエンジン評価を−100〜＋100に縮めた目安で、勝率ではありません。</p>
-  <h3>形勢の推移</h3>
-  <svg id="evaluation-graph" viewBox="0 0 600 190" role="img" aria-label="まだ評価がありません"></svg>
-</section>
-<section id="analysis-panel" hidden class="strong-panel" aria-label="棋神解析">
-  <h2>棋神解析（無限）</h2>
-  <p>対局終了後、全局面の評価と推奨手を解析できます。何度でも実行でき、結果から過去の盤面を確認できます。</p>
-  <label for="analysis-time">1局面の解析時間</label>
-  <select id="analysis-time"><option value="1000">1秒</option><option value="5000">5秒</option><option value="10000">10秒</option></select>
-  <div><button id="analysis-start" disabled>棋神解析を開始（無限）</button><button id="analysis-stop" disabled>解析を停止</button><button id="analysis-copy" disabled>解析結果をコピー</button></div>
-  <p id="analysis-status" role="status" aria-live="polite">対局終了後に利用できます。</p>
-  <p id="analysis-review">結果の手数を押すと、その局面を表示します。</p>
-  <div id="analysis-results" class="analysis-results"></div>
+  <div class="mode-actions"><span id="live-eval" class="live-eval">形勢：未評価</span>
+  <div><button id="strong-pause" type="button">一時停止</button><button id="strong-resume" type="button" disabled>再開・再接続</button></div></div>
+  <details class="mode-help"><summary>対局・棋神について</summary>
+    <p>「新対局」でCPUを選択します。名称は思考時間の区分で、実在の段級位ではありません。</p>
+    <p>画面を離れると対局と時計を一時停止します。棋神降臨は最大10秒で1手代指しし、利用回数に制限はありません。</p>
+    <p><a href="./vendor/COPYING.txt">GPLv3ライセンス</a> · <a href="./vendor/NOTICE.txt">エンジン出典・対応ソース</a></p>
+  </details>
 </section>
 
 <!-- Main Container -->
@@ -282,25 +262,48 @@
     </div>
   </main>
 
-  <!-- Modals -->
+
+<section class="strong-panel evaluation-panel" aria-label="形勢分布">
+  <h2>形勢分布 <span id="advantage-number">未評価</span></h2>
+  <p id="advantage-description">CPUが思考すると表示されます。</p>
+  <div class="advantage-axis"><span>後手 −100</span><span>互角 0</span><span>先手 ＋100</span></div>
+  <div class="advantage-bar" role="img" aria-label="未評価" id="advantage-bar">
+    <div id="advantage-gote"></div><div id="advantage-sente"></div><i></i>
+  </div>
+  <div class="advantage-axis"><span id="gote-share">後手 —</span><span id="sente-share">先手 —</span></div>
+  <p class="explain">先手が有利なら＋、後手が有利なら−。表示はエンジン評価を−100〜＋100に縮めた目安で、勝率ではありません。</p>
+  <h3>形勢の推移</h3>
+  <svg id="evaluation-graph" viewBox="0 0 600 190" role="img" aria-label="まだ評価がありません"></svg>
+</section>
+<section id="analysis-panel" hidden class="strong-panel" aria-label="棋神解析">
+  <h2>棋神解析（無限）</h2>
+  <p>対局終了後、全局面の評価と推奨手を解析できます。何度でも実行でき、結果から過去の盤面を確認できます。</p>
+  <label for="analysis-time">1局面の解析時間</label>
+  <select id="analysis-time"><option value="1000">1秒</option><option value="5000">5秒</option><option value="10000">10秒</option></select>
+  <div><button id="analysis-start" disabled>棋神解析を開始（無限）</button><button id="analysis-stop" disabled>解析を停止</button><button id="analysis-copy" disabled>解析結果をコピー</button></div>
+  <p id="analysis-status" role="status" aria-live="polite">対局終了後に利用できます。</p>
+  <p id="analysis-review">結果の手数を押すと、その局面を表示します。</p>
+  <div id="analysis-results" class="analysis-results"></div>
+</section>
+
+<!-- Modals -->
 
   <!-- 1. Promotion Choice Modal -->
-  <div id="promo-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="w-full max-w-sm rounded-2xl bg-slate-900 border-2 border-amber-500/60 p-6 shadow-2xl flex flex-col items-center gold-box-glow">
-      <div class="w-12 h-12 rounded-full bg-amber-500/20 border border-amber-500 flex items-center justify-center text-amber-400 text-2xl mb-3">
-        ⬆️
-      </div>
-      <h3 class="text-lg font-black text-amber-300 mb-1">駒の成り判定</h3>
-      <p class="text-xs text-slate-400 mb-6 text-center">敵陣に到達しました。成りますか？</p>
-
-      <div class="grid grid-cols-2 gap-4 w-full">
-        <button id="btn-promote-yes" class="py-3 px-4 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-extrabold text-base shadow-lg shadow-red-600/30 flex flex-col items-center justify-center gap-1 transition cursor-pointer border-0">
-          <span id="promo-piece-name" class="text-2xl font-serif font-black text-white">成</span>
-          <span>成る (Promote)</span>
+  <div id="promo-modal" class="fixed inset-0 hidden items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="promotion-title" aria-describedby="promotion-note">
+    <div class="promotion-dialog">
+      <p class="promotion-eyebrow">PROMOTION</p>
+      <h3 id="promotion-title">成りますか？</h3>
+      <p id="promotion-note" class="promotion-note">成る・不成のどちらかを選んでください。</p>
+      <div class="promotion-options">
+        <button id="btn-promote-yes" class="promotion-option is-primary" type="button">
+          <span id="promo-piece-name" class="promotion-preview" aria-hidden="true"></span>
+          <span class="promotion-action">成る</span>
+          <span class="promotion-caption">成駒で指す</span>
         </button>
-        <button id="btn-promote-no" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-extrabold text-base border border-slate-700 flex flex-col items-center justify-center gap-1 transition cursor-pointer">
-          <span id="unpromo-piece-name" class="text-2xl font-serif font-black text-slate-300">原</span>
-          <span>不成 (Stay)</span>
+        <button id="btn-promote-no" class="promotion-option" type="button">
+          <span id="unpromo-piece-name" class="promotion-preview" aria-hidden="true"></span>
+          <span class="promotion-action">不成</span>
+          <span class="promotion-caption">元の駒で指す</span>
         </button>
       </div>
     </div>
@@ -430,7 +433,7 @@
   <script src="./engine-client.js?v=fbade64e7183"></script>
   <script src="../src/engine/strong-cpu.js?v=ee2e21004a51"></script>
   <script src="../src/engine/kishin-analysis.js?v=e2986d3235ce"></script>
-  <script src="./evaluation-ui.js?v=64d9275bac4f"></script>
-  <script src="./strong-play.js?v=dec4dc146940" data-game-src="../src/game.js?v=0b7a7f95b96c"></script>
+  <script src="./evaluation-ui.js?v=5781e5600214"></script>
+  <script src="./strong-play.js?v=dec4dc146940" data-game-src="../src/game.js?v=5f35224a833a"></script>
 </body>
 </html>

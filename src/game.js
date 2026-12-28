@@ -856,11 +856,37 @@
         this.render();
       }
 
+      createPieceElement(type, rotated = false, player = 'sente') {
+        const promoted = UNPROMOTED[type] !== undefined;
+        const glyphs = { NY: ['成', '香'], NK: ['成', '桂'], NG: ['成', '銀'] };
+        const piece = document.createElement('div');
+        piece.className = `shogi-piece${rotated ? ' gote' : ''}${promoted ? ' is-promoted' : ''}`;
+        piece.dataset.pieceType = type;
+        piece.setAttribute('aria-label', `${player === 'sente' ? '先手' : '後手'}の${PIECE_NAMES[type]}`);
+        const text = document.createElement('span');
+        text.className = `piece-text${promoted ? ' promoted' : ''}${glyphs[type] ? ' dual-glyph' : ''}`;
+        if (glyphs[type]) {
+          const prefix = document.createElement('span');
+          prefix.className = 'piece-prefix'; prefix.textContent = glyphs[type][0];
+          const main = document.createElement('span');
+          main.className = 'piece-main'; main.textContent = glyphs[type][1];
+          text.append(prefix, main);
+        } else {
+          text.textContent = type === 'RY' ? '龍' : PIECE_NAMES[type];
+        }
+        piece.appendChild(text);
+        return piece;
+      }
+
       openPromotionModal(pieceType) {
-        const promoType = PROMOTABLE[pieceType];
-        document.getElementById('promo-piece-name').textContent = PIECE_NAMES[promoType];
-        document.getElementById('unpromo-piece-name').textContent = PIECE_NAMES[pieceType];
+        const player = this.game.currentTurn;
+        document.getElementById('promo-piece-name').replaceChildren(this.createPieceElement(PROMOTABLE[pieceType], false, player));
+        document.getElementById('unpromo-piece-name').replaceChildren(this.createPieceElement(pieceType, false, player));
+        document.getElementById('promotion-title').textContent = `${PIECE_NAMES[pieceType]}を成りますか？`;
+        document.getElementById('btn-promote-yes').setAttribute('aria-label', `${PIECE_NAMES[pieceType]}を成る`);
+        document.getElementById('btn-promote-no').setAttribute('aria-label', `${PIECE_NAMES[pieceType]}を不成で指す`);
         this.openModal('promo-modal');
+        document.getElementById('btn-promote-yes').focus?.();
       }
 
       resolvePromotion(promote) {
@@ -921,19 +947,8 @@
             }
 
             if (piece) {
-              const pieceEl = document.createElement('div');
-              let isRotated = piece.player === 'gote';
-              if (this.game.flipped) {
-                isRotated = piece.player === 'sente';
-              }
-              pieceEl.className = `shogi-piece ${isRotated ? 'gote' : ''}`;
-
-              const isPromoted = UNPROMOTED[piece.type] !== undefined;
-              const textEl = document.createElement('span');
-              textEl.className = `piece-text ${isPromoted ? 'promoted' : ''}`;
-              textEl.textContent = PIECE_NAMES[piece.type];
-
-              pieceEl.appendChild(textEl);
+              const rotated = this.game.flipped ? piece.player === 'sente' : piece.player === 'gote';
+              const pieceEl = this.createPieceElement(piece.type, rotated, piece.player);
               cell.appendChild(pieceEl);
             }
           }
@@ -982,9 +997,7 @@
               item.classList.add('active');
             }
 
-            const pEl = document.createElement('div');
-            pEl.className = 'w-8 h-9 rounded bg-gradient-to-b from-[#fff6e5] to-[#edd7b5] border border-[#a07840] flex items-center justify-center font-serif font-black text-slate-900 text-sm shadow-md';
-            pEl.textContent = PIECE_NAMES[type];
+            const pEl = this.createPieceElement(type, false, player);
 
             const countBadge = document.createElement('span');
             countBadge.className = 'hand-count-badge';
