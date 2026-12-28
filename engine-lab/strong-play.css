@@ -332,7 +332,7 @@ button{touch-action:manipulation}button:focus-visible,a:focus-visible,select:foc
 #sente-card,#gote-card{border-color:#61746c5c!important}#sente-card.gold-box-glow,#gote-card.gold-box-glow{border-color:#c8ac77!important;background:#1b2c33!important}
 #sente-timer,#gote-timer{background:#0f1d24!important;border-color:#40524f!important;color:#e8ddc7;font-variant-numeric:tabular-nums;letter-spacing:.05em;font-size:24px}
 #sente-hand,#gote-hand{gap:5px;min-height:40px}.hand-piece-item{display:flex;align-items:center;justify-content:center;min-width:38px;min-height:46px;padding:3px;filter:none}.hand-piece-item.active{transform:translateY(-2px);filter:none;background:#d5b77d33;border-radius:5px}
-.hand-piece-item .shogi-piece{width:30px;height:37px}.hand-piece-item .piece-text{font-size:20px}.hand-count-badge{width:17px;height:17px;bottom:1px;right:0;background:#d7b77d;color:#26312e;border:1px solid #f4e6c7;box-shadow:none}
+.hand-piece-item .shogi-piece{width:30px;height:37px}.hand-piece-item .piece-text{font-size:20px}.hand-count-badge{z-index:3;width:17px;height:17px;bottom:1px;right:0;background:#d7b77d;color:#26312e;border:1px solid #f4e6c7;box-shadow:none}
 /* A finely edged pentagon; the inner face preserves a consistent material. */
 .shogi-board-wrap{padding:7px!important;border:1px solid #b18d5f;border-radius:7px;background:linear-gradient(145deg,#b58c57,#6e4e31);box-shadow:0 12px 32px #06101645,inset 0 1px #f3ddae80}
 .shogi-board-grid{width:min(420px,calc(100vw - 56px));height:auto;aspect-ratio:420/455;max-width:none;max-height:none;border:1px solid #725436;background:repeating-linear-gradient(88deg,#fff1 0px,#fff0 1px,#fff0 19px),linear-gradient(135deg,#e3c894,#cdaa73)}

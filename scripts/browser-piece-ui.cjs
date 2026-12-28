@@ -33,6 +33,24 @@ const http=require('node:http'),fs=require('node:fs/promises'),path=require('nod
     assert(await page.evaluate(()=>document.querySelector('main').getBoundingClientRect().top<document.querySelector('.evaluation-panel').getBoundingClientRect().top),'board precedes analysis panels');
     await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:path.join(artifacts,'mobile-match.png'),fullPage:true});
     await page.evaluate(async()=>{await game.cpu.dispose();game.cpu=null;game.queueAiMove=()=>{};clearInterval(game.timerInterval);});
+    const assertHandCounts=async()=>{
+      for(const [player,count] of [['sente',12],['gote',2]]){
+        await page.evaluate(({player,count})=>{
+          game[player+'Hand'].FU=count;
+          ui.renderHand(player);
+        },{player,count});
+        const badge=page.locator('#'+player+'-hand .hand-count-badge');
+        assert.equal(await badge.textContent(),String(count));
+        await badge.scrollIntoViewIfNeeded();
+        assert(await badge.evaluate(el=>{
+          const {x,y,width,height}=el.getBoundingClientRect();
+          return document.elementFromPoint(x+width/2,y+height/2)===el;
+        }),player+' count appears above the piece');
+        await page.evaluate(player=>{game[player+'Hand'].FU=0;ui.renderHand(player);},player);
+      }
+      await page.evaluate(()=>scrollTo(0,0));
+    };
+    await assertHandCounts();
     const fixture=async(type)=>page.evaluate(type=>{
       game.cancelPendingTasks();game.board=Array.from({length:9},()=>Array(9).fill(null));
       game.board[8][4]={type:'OU',player:'sente'};game.board[0][4]={type:'OU',player:'gote'};
@@ -66,6 +84,7 @@ const http=require('node:http'),fs=require('node:fs/promises'),path=require('nod
     await page.locator('#btn-promote-no').click();
     await page.goto(url.replace('engine-lab/play.html',''),{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.game);
     assert.equal(await page.locator('#shogi-board .board-cell').count(),81);assert.equal(await page.evaluate(()=>game.cpu),null);
-    console.log('Six promoted forms, both promotion choices, focus, glyph bounds, 320/390/1280 widths, flipped pieces, and normal board passed');
+    await assertHandCounts();
+    console.log('Six promoted forms, both promotion choices, focus, glyph bounds, 320/390/1280 widths, flipped pieces, normal board and hand counts in both modes passed');
   }finally{if(browser)await browser.close();server.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
